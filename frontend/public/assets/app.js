@@ -1832,7 +1832,7 @@ $('#compose-form').addEventListener('submit', async event => {
     const result = await api('emails', {method:'POST', body:JSON.stringify(input)});
     requestKey = crypto.randomUUID();
     event.target.reset();
-    populateComposeSender(currentMailAccounts);
+    populateAccountDropdowns(currentMailAccounts);
     currentAttachments = [];
     renderComposeAttachments();
 
@@ -1853,7 +1853,7 @@ $('#compose-form').addEventListener('submit', async event => {
 });
 $('.compose-discard-btn')?.addEventListener('click', () => {
   $('#compose-form').reset();
-  populateComposeSender(currentMailAccounts);
+  populateAccountDropdowns(currentMailAccounts);
   currentAttachments = [];
   renderComposeAttachments();
   notice('Draft discarded.');
